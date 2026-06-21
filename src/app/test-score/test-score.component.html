@@ -1,0 +1,95 @@
+<!-- 
+
+<div class="container">
+  <div class="result-card">
+    
+    <h2 class="section-title">{{this.illness | titlecase}} Score</h2>
+    <div class="score-box">{{ phq9.total }}</div>
+    <h3 class="section-subtitle">Depression Severity</h3>
+    <div class="interpretation">
+      {{ getPhq9Interpretation(phq9.total) }}
+    </div>
+    <h3 class="section-subtitle">Proposed Treatment Actions</h3>
+    <div class="interpretation">
+      {{ getPhq9Action(phq9.total) }}
+    </div>
+    <h3 class="section-subtitle">Positive Predictive Value (PPV*)</h3>
+    <div class="interpretation">
+      {{ getPhq2PPV(phq9.total) }}
+    </div>
+    <button class="back-btn" style="margin-left:auto; display:flex; flex-direction:column;" [routerLink]="['/condition', illness]" aria-label="Go back to depression assessment">Back</button>
+  </div>
+  
+</div> -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+<div class="light-theme-container">
+  <div class="report-card">
+
+    <div class="report-header">
+      <h1 class="report-title">{{ this.illness | titlecase }} Assessment Report</h1>
+      <p class="report-date">Generated on: {{ today | date:'fullDate' }}</p>
+    </div>
+
+    <div class="score-summary">
+      <div class="score-display">
+        <div class="score-value">{{ phq9.total }}</div>
+        <div class="score-label">PHQ-9 Score</div>
+      </div>
+      <div class="severity-meter-container">
+        <h3 class="meter-title">Severity Level</h3>
+        <div class="severity-meter">
+          <div class="meter-track">
+            <div class="meter-level minimal"></div>
+            <div class="meter-level mild"></div>
+            <div class="meter-level moderate"></div>
+            <div class="meter-level mod-severe"></div>
+            <div class="meter-level severe"></div>
+          </div>
+          <div class="meter-indicator" [ngStyle]="meterIndicatorStyle">
+             <div class="indicator-head"></div>
+          </div>
+        </div>
+        <div class="meter-labels">
+          <span>0</span>
+          <span>5</span>
+          <span>10</span>
+          <span>15</span>
+          <span>20</span>
+          <span>27</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="interpretation-card">
+        <h3 class="interpretation-title"><i class="bi bi-chat-square-text"></i> Interpretation</h3>
+        <p class="interpretation-text">{{ getPhq9Interpretation(phq9.total) }}</p>
+    </div>
+
+    <div class="details-grid">
+      <div class="detail-card">
+        <h3 class="detail-title"><i class="bi bi-clipboard2-pulse"></i> Recommended Actions</h3>
+        <p class="detail-text">{{ getPhq9Action(phq9.total) }}</p>
+      </div>
+      <div class="detail-card">
+        <h3 class="detail-title"><i class="bi bi-shield-check"></i> Predictive Value (PPV)</h3>
+        <p class="detail-text">{{ getPhq2PPV(phq9.total) }}</p>
+      </div>
+    </div>
+
+    <div class="report-footer">
+      <button class="btn btn-secondary" [routerLink]="['/condition', illness]">
+        <i class="bi bi-arrow-left"></i> Back to Assessment
+      </button>
+      <button class="btn btn-primary">
+        Download PDF <i class="bi bi-file-earmark-arrow-down"></i>
+      </button>
+    </div>
+
+  </div>
+</div>
